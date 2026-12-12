@@ -143,14 +143,85 @@
       footer1: "Menus and prices collected from Wolt on 12 Dec 2026 and may change. Check the final order in Wolt.",
       footer2: "Allergies and ingredients: always confirm with the restaurant. Where a set's contents weren't listed, those pieces count as \"mixed\" and only go to people who eat everything.",
     },
+    sv: {
+      tagline: "Hur mycket sushi ska vi beställa, och varifrån? Den här räknar ut det.",
+      peopleTitle: "Vilka äter?",
+      addPerson: "+ Lägg till person",
+      person: "Person",
+      hunger: "Hunger",
+      pcs: "st",
+      hungerPresets: ["Lite sugen", "Normal", "Hungrig", "Jättehungrig"],
+      diet: "Äter",
+      diets: { all: "Äter allt", veg: "Vegetarian", noraw: "Ingen rå fisk", salmon: "Bara lax", custom: "Eget val" },
+      fills: { S: "Rå lax", G: "Flamberad lax", T: "Tonfisk", P: "Räkor", C: "Krabba / surimi", O: "Annan fisk & skaldjur", V: "Vegetariskt" },
+      fillsShort: { S: "rå lax", G: "flamberad lax", T: "tonfisk", P: "räka", C: "krabba/surimi", O: "annan fisk", V: "vegetarisk", X: "blandad" },
+      styles: { n: "Nigiri", m: "Maki", a: "Sashimi" },
+      stylesShort: { n: "nigiri", m: "maki", a: "sashimi" },
+      noShell: "Inga skaldjur",
+      noDairy: "Ingen färskost",
+      dup: "Kopiera person",
+      del: "Ta bort",
+      peopleSummary: "{n} personer · {p} st",
+      whereTitle: "Var och hur?",
+      whereNote: "Alla restauranger levererar till Drumsö via Wolt (menyerna insamlade 12.12.2026).",
+      maxEta: "Leveranstid högst",
+      etaAny: "Spelar ingen roll",
+      minRating: "Wolt-betyg minst",
+      ratingAny: "Alla",
+      buffer: "Lite extra för säkerhets skull",
+      bufferHelp: "Beställ lite mer än hungeruppskattningen så att ingen blir hungrig. T.ex. 10 st + {b} % = {n} st.",
+      bufferHelp0: "Beställ exakt enligt hungeruppskattningen, inget extra.",
+      modeTitle: "Hur beställer ni?",
+      modeShared: "Gemensamt fat",
+      modeSharedHelp: "Alla äter från samma set. Oftast billigast.",
+      modeOwn: "Var och en sitt eget",
+      modeOwnHelp: "Var och en får sina egna set och betalar själv. Ingen delning.",
+      orderAll: "Hela beställningen (det här lägger du in i Wolt)",
+      ownWho: "Vems set",
+      fees: "Leveransavgift och andra kostnader (€)",
+      variety: "Variation: högst 2 st av samma produkt",
+      restaurantsTitle: "Restauranger",
+      restCount: "({a}/{b} valda)",
+      solve: "Hitta bästa beställningen 🐟",
+      solving: "Räknar…",
+      noPeople: "Lägg till minst en person.",
+      nobodyEats: "{name} äter ingenting: välj minst en fyllning och en stil.",
+      noRestaurants: "Ingen restaurang matchar filtren (leveranstid, betyg, urval).",
+      intro: "{n} restauranger kan mätta alla. Billigast först:",
+      noneFeasible: "Ingen restaurang kunde uppfylla allas önskemål. Prova att lätta på filtren.",
+      failed: "Passade inte alla: {list}",
+      best: "Billigast",
+      pieces: "{got} st (behov {need})",
+      perPerson: "{x} € / person",
+      order: "Beställning",
+      who: "Vem äter och betalar vad",
+      total: "Totalt",
+      feesLine: "Leverans och avgifter",
+      extraNote: "Extra bitar i beställningen: {n} st. Kostnaden för dem delas mellan alla.",
+      openWolt: "Öppna i Wolt",
+      copy: "Kopiera beställningslistan",
+      copied: "Kopierat till urklipp!",
+      minutes: "min",
+      footer1: "Menyer och priser insamlade från Wolt 12.12.2026, så de kan ändras. Kontrollera den slutliga beställningen i Wolt.",
+      footer2: "Allergier och ingredienser: kontrollera alltid med restaurangen. Om ett sets innehåll inte angavs räknas bitarna som \"blandade\" och går bara till dem som äter allt.",
+    },
   };
+
+  // Swedish names of the neighbourhoods
+  const AREA_SV = {
+    "Lauttasaari": "Drumsö", "Jätkäsaari": "Busholmen", "Ruoholahti": "Gräsviken",
+    "Punavuori": "Rödbergen", "Töölö": "Tölö", "Kamppi": "Kampen", "Pasila": "Böle",
+    "Tapiola, Espoo": "Hagalund, Esbo",
+  };
+  const areaName = (a) => (state.lang === "sv" && AREA_SV[a]) || a;
 
   /* ---------- State ---------- */
   let state = load() || defaultState();
   let uid = state.people.reduce((m, p) => Math.max(m, p.id), 0) + 1;
 
   function defaultState() {
-    const lang = (navigator.language || "fi").toLowerCase().startsWith("fi") ? "fi" : "en";
+    const nav = (navigator.language || "fi").toLowerCase();
+    const lang = nav.startsWith("fi") ? "fi" : nav.startsWith("sv") ? "sv" : "en";
     return {
       lang,
       people: [newPerson(1, lang), newPerson(2, lang)],
@@ -174,7 +245,7 @@
 
   const t = (k) => T[state.lang][k];
   const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
-  const eur = (x) => state.lang === "fi"
+  const eur = (x) => state.lang !== "en"
     ? x.toFixed(2).replace(".", ",") + " €"
     : "€" + x.toFixed(2);
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -612,7 +683,7 @@
       });
       const txt = el("span");
       txt.appendChild(el("span", null, r.name));
-      txt.appendChild(el("small", null, `${r.area} · ★ ${r.rating} · ${r.eta} ${t("minutes")}`));
+      txt.appendChild(el("small", null, `${areaName(r.area)} · ★ ${r.rating} · ${r.eta} ${t("minutes")}`));
       lab.append(cb, txt);
       list.appendChild(lab);
     });
@@ -657,11 +728,11 @@
       const h3 = el("h3", null, res.r.name);
       if (idx === 0) h3.appendChild(el("span", "badge", t("best")));
       left.appendChild(h3);
-      left.appendChild(el("div", "meta", `${res.r.area} · ★ ${res.r.rating} · ${res.r.eta} ${t("minutes")}`));
+      left.appendChild(el("div", "meta", `${areaName(res.r.area)} · ★ ${res.r.rating} · ${res.r.eta} ${t("minutes")}`));
       left.appendChild(el("div", "meta", fmt(t("pieces"), { got: res.totalPcs, need: res.need })));
       const right = el("div", "price");
       right.appendChild(el("div", "total", eur(res.total)));
-      right.appendChild(el("div", "pp", fmt(t("perPerson"), { x: (res.total / state.people.length).toFixed(2).replace(".", state.lang === "fi" ? "," : ".") })));
+      right.appendChild(el("div", "pp", fmt(t("perPerson"), { x: (res.total / state.people.length).toFixed(2).replace(".", state.lang === "en" ? "." : ",") })));
       head.append(left, right);
       head.addEventListener("click", () => card.classList.toggle("open"));
       card.appendChild(head);

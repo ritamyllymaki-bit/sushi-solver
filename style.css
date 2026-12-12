@@ -1,6 +1,6 @@
 :root {
   --bg: #eef3fb;
-  --paper: #ffffff;
+  --paper: rgba(255, 255, 255, .84);
   --ink: #0f2350;
   --muted: #5d6b88;
   --line: #d9e2f2;
@@ -81,7 +81,7 @@ h2 { font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 8px;
 .icon-btn:hover { background: var(--sky); color: var(--ink); }
 
 /* People */
-.person { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: linear-gradient(#fff, #fbfcff); }
+.person { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: rgba(255, 255, 255, .55); }
 .person-top { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
 .pname { flex: 1; font: inherit; font-weight: 600; font-size: 1.05rem; border: 0; border-bottom: 1px dashed var(--sky-2); padding: 4px 2px; background: transparent; color: var(--ink); min-width: 0; }
 .pname:focus { outline: none; border-bottom-color: var(--cobalt); }
@@ -163,3 +163,56 @@ tr.sum td { font-weight: 700; border-bottom: 0; }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--cobalt-deep); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .92rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 1; }
+
+/* Koi swimming slowly behind the page */
+.top, main.wrap, .foot-band { position: relative; z-index: 1; }
+.foot-band { color: #fff; }
+.sea {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  color: #a9c1ea;
+  --koi-scales: url(#scalesSoft);
+}
+.fish {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: var(--w);
+  opacity: .75;
+  animation: swim-right var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+.fish.left { animation-name: swim-left; }
+.fish.left .flip { transform: scaleX(-1); }
+.fish svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bob 3.4s ease-in-out infinite alternate;
+  transform-origin: 60% 50%;
+}
+.fish:nth-child(2n) svg { animation-duration: 2.8s; animation-delay: -1.2s; }
+.fish:nth-child(3n) svg { animation-duration: 4.1s; animation-delay: -2s; }
+@keyframes swim-right {
+  from { transform: translateX(-30vw); }
+  to   { transform: translateX(110vw); }
+}
+@keyframes swim-left {
+  from { transform: translateX(110vw); }
+  to   { transform: translateX(-30vw); }
+}
+@keyframes bob {
+  0%   { transform: translateY(-7px) rotate(-3deg); }
+  50%  { transform: translateY(0) rotate(1deg); }
+  100% { transform: translateY(7px) rotate(3deg); }
+}
+@media (max-width: 640px) {
+  .fish { opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sea { display: none; }
+}
+.card, .res { backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); }

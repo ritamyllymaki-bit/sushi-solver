@@ -7,7 +7,8 @@ A small web page that works out **how much sushi to order and from where**:
 - finds the **cheapest combination of menu items** at each restaurant that feeds everyone
 - shows **who eats what and who pays how much**
 - two ways to order: one **shared platter**, or **everyone their own** sets
-- Finnish and English
+- Finnish, Swedish and English
+- koi swimming slowly in the background (turned off for people who choose reduced motion)
 
 Menus are from 12 well-rated sushi restaurants on Wolt that deliver to Lauttasaari, collected on 12 Dec 2026.
 They are saved in `data.js`, so the page never fetches anything. Prices change over time:
