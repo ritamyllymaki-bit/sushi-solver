@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushi Solver for Teta</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍣</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>🍣 Sushi Solver <span class="for">for Teta</span></h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fi">FI</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. People -->
+    <section class="card">
+      <div class="section-head">
+        <h2><span class="step">1</span> <span data-i18n="peopleTitle"></span></h2>
+        <span class="summary" id="peopleSummary"></span>
+      </div>
+      <div id="people"></div>
+      <div class="row gap">
+        <button type="button" class="btn ghost" id="addPerson" data-i18n="addPerson"></button>
+      </div>
+    </section>
+
+    <!-- 2. Where & how -->
+    <section class="card">
+      <div class="section-head">
+        <h2><span class="step">2</span> <span data-i18n="whereTitle"></span></h2>
+      </div>
+      <p class="muted" data-i18n="whereNote"></p>
+
+      <div class="grid2">
+        <label class="field">
+          <span data-i18n="maxEta"></span>
+          <select id="maxEta">
+            <option value="999" data-i18n="etaAny"></option>
+            <option value="40">≤ 40 min</option>
+            <option value="50">≤ 50 min</option>
+            <option value="60">≤ 60 min</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="minRating"></span>
+          <select id="minRating">
+            <option value="0" data-i18n="ratingAny"></option>
+            <option value="9.4">≥ 9.4</option>
+            <option value="9.6">≥ 9.6</option>
+          </select>
+        </label>
+        <label class="field">
+          <span><span data-i18n="buffer"></span>: <b id="bufferVal"></b></span>
+          <input type="range" id="buffer" min="0" max="30" step="5">
+        </label>
+        <label class="field">
+          <span data-i18n="fees"></span>
+          <input type="number" id="fees" min="0" step="0.5" inputmode="decimal">
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="variety">
+        <span data-i18n="variety"></span>
+      </label>
+
+      <details class="restaurants">
+        <summary><span data-i18n="restaurantsTitle"></span> <span class="muted" id="restCount"></span></summary>
+        <div id="restaurantList" class="rest-list"></div>
+      </details>
+    </section>
+
+    <!-- 3. Solve -->
+    <div class="solve-bar">
+      <button type="button" class="btn primary big" id="solve" data-i18n="solve"></button>
+    </div>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="foot">
+      <p data-i18n="footer1"></p>
+      <p data-i18n="footer2"></p>
+    </footer>
+  </main>
+
+  <template id="personTpl">
+    <div class="person">
+      <div class="person-top">
+        <input class="pname" type="text" maxlength="30" autocomplete="off">
+        <button type="button" class="icon-btn dup" title="">⧉</button>
+        <button type="button" class="icon-btn del" title="">✕</button>
+      </div>
+      <div class="person-body">
+        <div class="hunger">
+          <div class="label-row"><span data-i18n="hunger"></span> <b class="pcs"></b></div>
+          <div class="chips hunger-presets"></div>
+          <input type="range" class="pcsRange" min="2" max="40" step="1">
+        </div>
+        <div class="diet">
+          <div class="label-row"><span data-i18n="diet"></span></div>
+          <select class="dietSel"></select>
+          <div class="chips fillings"></div>
+          <div class="chips styles"></div>
+          <div class="chips allergies"></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
