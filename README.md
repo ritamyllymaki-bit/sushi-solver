@@ -1,4 +1,4 @@
-# 🍣 Sushi Solver for Teta
+# 🐟 Sushi Solver for Teta
 
 A small web page that works out **how much sushi to order and from where**:
 
@@ -6,9 +6,10 @@ A small web page that works out **how much sushi to order and from where**:
 - allergies (no shellfish, no cream cheese)
 - finds the **cheapest combination of menu items** at each restaurant that feeds everyone
 - shows **who eats what and who pays how much**
+- two ways to order: one **shared platter**, or **everyone their own** sets
 - Finnish and English
 
-Menus are from 10 well-rated sushi restaurants on Wolt that deliver to Lauttasaari, collected on 12 Dec 2026.
+Menus are from 12 well-rated sushi restaurants on Wolt that deliver to Lauttasaari, collected on 12 Dec 2026.
 They are saved in `data.js`, so the page never fetches anything. Prices change over time:
 always check the final order in Wolt.
 
@@ -45,6 +46,8 @@ You need: a GitHub account and these 4 files: `index.html`, `style.css`, `app.js
   Each person's settings are saved only in their own browser.
 - To change something later, open the file on GitHub, click the ✏️ pencil, edit and **Commit changes**.
   The live page updates within a minute or two.
+- To replace files with new versions: **Add file → Upload files**, drag in the new files
+  (same names) and **Commit changes**. GitHub overwrites the old ones.
 
 ## Updating menus
 

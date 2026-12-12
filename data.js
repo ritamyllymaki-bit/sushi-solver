@@ -1,5 +1,5 @@
 /*
-  Sushi menus collected by hand from Wolt (delivery to Lauttasaari), 12 Dec 2026.
+  Sushi menus collected by hand from Wolt (delivery to Lauttasaari), 12 Dec 2026 (updated same day).
   Prices and menus change: always check the final order on Wolt.
 
   Each item: [name, price €, composition]
@@ -11,39 +11,54 @@
     style:   n nigiri/gunkan, m maki/roll, a sashimi
     d:       contains cream cheese (dairy)
 */
+// Hanko Aasia menu (identical at Lauttasaari, Forum and Tripla on 12 Dec 2026)
+const HANKO_ITEMS = [
+    ["Pieni lajitelma 10 kpl", 17.00, "Sn1 Gn2 Pn1 Vm3 Sm3"],
+    ["Normaali lajitelma 12 kpl", 18.00, "Sn2 Gn2 Pn1 Vm3 Sm3"],
+    ["Iso lajitelma 14 kpl", 21.00, "Sn2 Gn2 Pn2 Tn1 Vn1 Vm3 Sm3"],
+    ["Makilajitelma 12 kpl", 16.00, "Vm4 Sm8"],
+    ["Lohilautanen 12 kpl", 24.00, "Sn6 Gn6"],
+    ["Lohirakastaja 14 kpl", 23.40, "Sn4 Gn4 Vm2 Sm4"],
+    ["Nigirilajitelma 12 kpl", 25.00, "Gn2 Pn2 Sn2 On2 Tn2 Vn2"],
+    ["Lohi-ihastus 6 kpl", 14.00, "Gn2 Sn4"],
+    ["Kasvislajitelma 12 kpl", 17.00, "Vn6 Vm6"],
+    ["Avokado-unelma 12 kpl", 16.50, "Vn4 Vm8"],
+    ["Hanko Sushi lautanen 30 kpl", 46.90, "Sn2 Gn4 Pn4 On2 Tn2 Vm8 Sm8"],
+    ["Royal lajitelma 40 kpl", 76.90, "Gn4 Pn4 Tn4 On4 Pm8 Gm8d Pm8d"],
+    ["Party platter 56 kpl", 96.90, "Sn5 Gn5 Pn5 Vn15 Sm8 Vm18"],
+    ["Party platter 64 kpl", 106.90, "Sn12 Gn6 Pn12 Tn6 Vm10 Sm10 Pm8"],
+    ["Party platter 96 kpl", 146.90, "Sn20 Gn10 Pn20 Tn10 Vm10 Sm18 Pm8"],
+    ["Party platter 120 kpl", 186.90, "Sn16 Gn8 Tn8 Pn16 Vn8 On8 Vm20 Sm20 Pm8 Gm8"],
+    ["California-lohi platter 60 kpl", 116.90, "Sn24 Gn12 Pm24"],
+    ["Lohimaki 10 kpl", 14.90, "Sm10"],
+    ["Philadelphiamaki 10 kpl", 16.00, "Sm10d"],
+    ["Spicytunamaki 10 kpl", 16.40, "Tm10"],
+    ["Kappamaki 10 kpl", 11.40, "Vm10"],
+    ["Avocadomaki 10 kpl", 16.00, "Vm10"],
+    ["Grillattu lohimaki 10 kpl", 16.00, "Gm10"],
+    ["Lohikurkku uramaki 8 kpl", 16.00, "Sm8"],
+    ["California uramaki 8 kpl", 17.00, "Pm8"],
+    ["Hanko uramaki 8 kpl", 17.00, "Gm8d"],
+    ["Alaska uramaki 8 kpl", 17.00, "Pm4d Sm4d"],
+    ["Spicy ebi fry uramaki 8 kpl", 17.00, "Pm8"],
+    ["Tuna-avocado uramaki 8 kpl", 17.00, "Tm8"],
+    ["Kasvis uramaki 8 kpl", 15.00, "Vm8"],
+    ["Lasten lajitelma 6 kpl", 8.40, "Sm2 Vm2 Vn2"],
+    ["Lohi nigiri 2 kpl", 5.40, "Sn2"],
+    ["Grillattu lohi nigiri 2 kpl", 5.40, "Gn2"],
+    ["Teriyaki-lohi nigiri 2 kpl", 5.40, "Sn2"],
+    ["Ebi nigiri 2 kpl", 5.40, "Pn2"],
+    ["Tonnikala nigiri 2 kpl", 5.40, "Tn2"],
+    ["Grillattu kampasimpukka nigiri 2 kpl", 5.40, "On2"],
+    ["Tamago nigiri 2 kpl", 5.40, "Vn2"],
+    ["Avokado nigiri 2 kpl", 5.40, "Vn2"],
+    ["Inari 2 kpl", 5.40, "Vn2"]
+];
+
 window.SUSHI_DATA = {
   collected: "2026-12-12",
   deliveryTo: "Lauttasaari",
   restaurants: [
-    {
-      id: "luckiefuns", name: "Luckiefun's Lauttasaari", area: "Lauttasaari",
-      rating: 9.4, eta: "25-35",
-      url: "https://wolt.com/en/fin/helsinki/restaurant/luckiefuns-lauttasaari",
-      items: [
-        ["1. Salmondate 6 kpl", 9.50, "Sn3 Gn3"],
-        ["2. Salmonparty 16 kpl", 20.90, "Sn8 Gn8"],
-        ["3. Lunchtime 12 kpl", 12.90, "Sn3 Gn3 Vn1 Pn1 Cm4"],
-        ["4. Hangrytime 20 kpl", 18.90, "Sn3 Gn3 Tn2 Pn2 Vm10"],
-        ["5. Greenkeeper 12 kpl", 12.40, "Vn8 Vm4"],
-        ["6. Veggiexplosion 18 kpl", 18.05, "Vn12 Vm6"],
-        ["7. Shrimpydream 16 kpl", 18.05, "Pn6 Cn2 Gn2 Sn2 Vm4"],
-        ["8. Sashimicombo 24 kpl", 21.90, "Sn3 Gn3 Tn2 Pn2 Vm10 Sa4"],
-        ["9. Fingerfood 18 kpl", 11.00, "Vm12 Sm6"],
-        ["10. Grateful kids 62 kpl", 55.99, "Sn10 Gn8 Pn4 Tn4 Vn14 Vm14 Cm8"],
-        ["11. Tasting 103 kpl", 101.75, "Sn12 Gn12 Tn6 Pn9 Vn20 On8 Cn2 Vm20 Sm6 Cm8"],
-        ["Salmon waltz (nigiri 2 kpl)", 3.50, "Sn2"],
-        ["Seared salmons (nigiri 2 kpl)", 3.50, "Gn2"],
-        ["Tuna in mayo (2 kpl)", 3.50, "Tn2"],
-        ["Shrimp tails (ebi 2 kpl)", 3.50, "Pn2"],
-        ["Avokado (nigiri 2 kpl)", 3.50, "Vn2"],
-        ["Tofu n'sweet (inari 2 kpl)", 3.50, "Vn2"],
-        ["Surimi mayo gunkan 2 kpl", 3.50, "Cn2"],
-        ["Deep-fried shrimp (2 kpl)", 3.50, "Pn2"],
-        ["Kappa maki 6 kpl", 4.50, "Vm6"],
-        ["Salmon maki 6 kpl", 4.50, "Sm6"],
-        ["Wakame gunkan 2 kpl", 4.50, "Vn2"]
-      ]
-    },
     {
       id: "fuji", name: "Fuji Sushi Lauttasaari", area: "Lauttasaari",
       rating: 9.2, eta: "30-40",
@@ -104,48 +119,19 @@ window.SUSHI_DATA = {
       id: "hanko", name: "Hanko Aasia Lauttasaari", area: "Lauttasaari",
       rating: 9.2, eta: "20-30",
       url: "https://wolt.com/en/fin/helsinki/restaurant/hanko-aasia-lauttasaari",
-      items: [
-        ["Pieni lajitelma 10 kpl", 17.00, "Sn1 Gn2 Pn1 Vm3 Sm3"],
-        ["Normaali lajitelma 12 kpl", 18.00, "Sn2 Gn2 Pn1 Vm3 Sm3"],
-        ["Iso lajitelma 14 kpl", 21.00, "Sn2 Gn2 Pn2 Tn1 Vn1 Vm3 Sm3"],
-        ["Makilajitelma 12 kpl", 16.00, "Vm4 Sm8"],
-        ["Lohilautanen 12 kpl", 24.00, "Sn6 Gn6"],
-        ["Lohirakastaja 14 kpl", 23.40, "Sn4 Gn4 Vm2 Sm4"],
-        ["Nigirilajitelma 12 kpl", 25.00, "Gn2 Pn2 Sn2 On2 Tn2 Vn2"],
-        ["Lohi-ihastus 6 kpl", 14.00, "Gn2 Sn4"],
-        ["Kasvislajitelma 12 kpl", 17.00, "Vn6 Vm6"],
-        ["Avokado-unelma 12 kpl", 16.50, "Vn4 Vm8"],
-        ["Hanko Sushi lautanen 30 kpl", 46.90, "Sn2 Gn4 Pn4 On2 Tn2 Vm8 Sm8"],
-        ["Royal lajitelma 40 kpl", 76.90, "Gn4 Pn4 Tn4 On4 Pm8 Gm8d Pm8d"],
-        ["Party platter 56 kpl", 96.90, "Sn5 Gn5 Pn5 Vn15 Sm8 Vm18"],
-        ["Party platter 64 kpl", 106.90, "Sn12 Gn6 Pn12 Tn6 Vm10 Sm10 Pm8"],
-        ["Party platter 96 kpl", 146.90, "Sn20 Gn10 Pn20 Tn10 Vm10 Sm18 Pm8"],
-        ["Party platter 120 kpl", 186.90, "Sn16 Gn8 Tn8 Pn16 Vn8 On8 Vm20 Sm20 Pm8 Gm8"],
-        ["California-lohi platter 60 kpl", 116.90, "Sn24 Gn12 Pm24"],
-        ["Lohimaki 10 kpl", 14.90, "Sm10"],
-        ["Philadelphiamaki 10 kpl", 16.00, "Sm10d"],
-        ["Spicytunamaki 10 kpl", 16.40, "Tm10"],
-        ["Kappamaki 10 kpl", 11.40, "Vm10"],
-        ["Avocadomaki 10 kpl", 16.00, "Vm10"],
-        ["Grillattu lohimaki 10 kpl", 16.00, "Gm10"],
-        ["Lohikurkku uramaki 8 kpl", 16.00, "Sm8"],
-        ["California uramaki 8 kpl", 17.00, "Pm8"],
-        ["Hanko uramaki 8 kpl", 17.00, "Gm8d"],
-        ["Alaska uramaki 8 kpl", 17.00, "Pm4d Sm4d"],
-        ["Spicy ebi fry uramaki 8 kpl", 17.00, "Pm8"],
-        ["Tuna-avocado uramaki 8 kpl", 17.00, "Tm8"],
-        ["Kasvis uramaki 8 kpl", 15.00, "Vm8"],
-        ["Lasten lajitelma 6 kpl", 8.40, "Sm2 Vm2 Vn2"],
-        ["Lohi nigiri 2 kpl", 5.40, "Sn2"],
-        ["Grillattu lohi nigiri 2 kpl", 5.40, "Gn2"],
-        ["Teriyaki-lohi nigiri 2 kpl", 5.40, "Sn2"],
-        ["Ebi nigiri 2 kpl", 5.40, "Pn2"],
-        ["Tonnikala nigiri 2 kpl", 5.40, "Tn2"],
-        ["Grillattu kampasimpukka nigiri 2 kpl", 5.40, "On2"],
-        ["Tamago nigiri 2 kpl", 5.40, "Vn2"],
-        ["Avokado nigiri 2 kpl", 5.40, "Vn2"],
-        ["Inari 2 kpl", 5.40, "Vn2"]
-      ]
+      items: HANKO_ITEMS
+    }
+    ,{
+      id: "hankoforum", name: "Hanko Aasia Forum", area: "Kamppi",
+      rating: 8.8, eta: "50-60",
+      url: "https://wolt.com/en/fin/helsinki/restaurant/hanko-aasia-forum",
+      items: HANKO_ITEMS
+    }
+    ,{
+      id: "hankotripla", name: "Hanko Aasia Tripla", area: "Pasila",
+      rating: 9.2, eta: "70-80",
+      url: "https://wolt.com/en/fin/helsinki/restaurant/hanko-sushi-tripla",
+      items: HANKO_ITEMS
     }
     ,{
       id: "kinkoi", name: "Kin Koi Sushi", area: "Jätkäsaari",
@@ -421,6 +407,59 @@ window.SUSHI_DATA = {
         ["Grillattu lohi sashimi 5 kpl", 7.90, "Ga5"],
         ["Jättikatkarapu sashimi 5 kpl", 6.90, "Pa5"],
         ["Sashimi mix 12 kpl", 19.90, "Sa3 Ga3 Pa3 Ta3"]
+      ]
+    }
+    ,{
+      id: "sbwfreda", name: "Sushibar + Wine Freda", area: "Punavuori",
+      rating: 9.2, eta: "60-70",
+      url: "https://wolt.com/en/fin/helsinki/restaurant/sushibar-wine-freda",
+      items: [
+        ["Greens set 14 pcs", 22.90, "Vm8 Vn4 Vn2d"],
+        ["Supreme set 10 pcs + salad", 29.90, "Ga4 Gn2 On4"],
+        ["New Nordic set 14 pcs", 33.90, "Om8 On4 Vn2"],
+        ["Sushibar set 14 pcs", 34.50, "Pm8 Gn2 Vn2d On2"],
+        ["Nigiri set 14 pcs", 42.00, "Sn2 Gn2 On4 Vn4 Vn2d"],
+        ["Classic set 22 pcs", 49.90, "Gm10 Sn2 On4 Tn2 Gn2 Vn2d"],
+        ["SBW Platter 61 pcs", 112.50, "Gn5 On5 Vn5d Sn5 Pn5 Vm8d Gm10 Sm10 Xm8"],
+        ["SBW Platter 112 pcs", 179.00, "Gn8 On8 Vn8d Sn8 Pn8 Vm16d Gm20 Sm20 Xm16"],
+        ["Salmon sashimi 4 pcs", 9.00, "Sa4"],
+        ["Grilled salmon sashimi 4 pcs", 8.70, "Ga4"],
+        ["Whitefish sashimi 4 pcs", 10.50, "Oa4"],
+        ["Tuna sashimi 4 pcs", 11.50, "Ta4"],
+        ["Sashimi set 9 pcs", 22.90, "Sa3 Oa3 Ta3"],
+        ["Salmon nigiri 2 pcs", 6.90, "Sn2"],
+        ["Salmon supreme nigiri 2 pcs", 7.90, "Sn2"],
+        ["Grilled salmon nigiri 2 pcs", 7.50, "Gn2"],
+        ["Annabelle nigiri 2 pcs", 7.70, "Gn2"],
+        ["Tuna nigiri 2 pcs", 8.50, "Tn2"],
+        ["Spicy tuna gunkan 2 pcs", 7.90, "Tn2"],
+        ["Whitefish nigiri 2 pcs", 7.50, "On2"],
+        ["Whitefish supreme nigiri 2 pcs", 7.70, "On2"],
+        ["Baltic nigiri 2 pcs", 7.50, "On2"],
+        ["Scallop Supreme nigiri 2 pcs", 8.90, "On2"],
+        ["California nigiri 2 pcs", 7.90, "Pn2"],
+        ["Chili prawn gunkan 2 pcs", 7.90, "Pn2"],
+        ["Stravocado nigiri 2 pcs", 5.90, "Vn2d"],
+        ["Portobello supreme nigiri 2 pcs", 5.90, "Vn2"],
+        ["Portobello gunkan 2 pcs", 6.90, "Vn2"],
+        ["Inari nigiri 2 pcs", 5.90, "Vn2"],
+        ["Spicy inari nigiri 2 pcs", 5.90, "Vn2"],
+        ["Korneri maki 10 pcs", 13.90, "Gm10"],
+        ["Annabelle maki 10 pcs", 14.90, "Gm10"],
+        ["Spicy salmon maki 10 pcs", 14.90, "Sm10"],
+        ["Salmon-avokadomaki 8 pcs", 15.50, "Sm8"],
+        ["Skandi maki 8 pcs", 15.50, "Om8"],
+        ["Shisomaki 8 pcs", 15.50, "Gm8"],
+        ["Avokado deluxemaki 8 pcs", 16.50, "Gm8d"],
+        ["Deluxemaki 8 pcs", 16.50, "Pm8"],
+        ["California maki 8 pcs", 14.90, "Pm8"],
+        ["Thaimaki 10 pcs", 14.90, "Pm10"],
+        ["Spicy tuna maki 8 pcs", 16.50, "Tm8"],
+        ["Stravomaki 8 pcs", 12.50, "Vm8d"],
+        ["Vege maki 10 pcs", 11.90, "Vm10"],
+        ["Vegan california maki 8 pcs", 12.50, "Vm8"],
+        ["Vege-shisomaki 8 pcs", 12.50, "Vm8"],
+        ["Portobello thaimaki 10 pcs", 12.50, "Vm10"]
       ]
     }
   ]

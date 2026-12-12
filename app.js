@@ -43,13 +43,22 @@
       maxEta: "Toimitusaika enintään",
       etaAny: "Ei väliä",
       minRating: "Wolt-arvio vähintään",
-      ratingAny: "Kaikki (9.2+)",
+      ratingAny: "Kaikki",
       buffer: "Varmuusvara",
+      bufferHelp: "Tilataan vähän enemmän kuin nälkä-arvio, ettei kukaan jää nälkäiseksi. Esim. 10 kpl + {b} % = {n} kpl.",
+      bufferHelp0: "Tilataan tasan nälkä-arvion verran, ei ylimääräistä.",
+      modeTitle: "Tilaustapa",
+      modeShared: "Yhteinen tarjotin",
+      modeSharedHelp: "Kaikki syövät samoista seteistä. Yleensä edullisin.",
+      modeOwn: "Jokaiselle omat",
+      modeOwnHelp: "Jokainen saa omat settinsä ja maksaa omansa. Ei jakamista.",
+      orderAll: "Koko tilaus (näin tilaat Woltista)",
+      ownWho: "Kenen setit",
       fees: "Toimitusmaksu ja muut kulut (€)",
       variety: "Vaihtelua: enintään 2 kpl samaa tuotetta",
       restaurantsTitle: "Ravintolat",
       restCount: "({a}/{b} valittu)",
-      solve: "Laske paras tilaus 🍣",
+      solve: "Laske paras tilaus 🐟",
       solving: "Lasketaan…",
       noPeople: "Lisää ainakin yksi syöjä.",
       nobodyEats: "{name} ei syö mitään: valitse ainakin yksi täyte ja yksi tyyli.",
@@ -96,13 +105,22 @@
       maxEta: "Max delivery time",
       etaAny: "Any",
       minRating: "Min. Wolt rating",
-      ratingAny: "All (9.2+)",
+      ratingAny: "All",
       buffer: "Extra just in case",
+      bufferHelp: "Order a bit more than the hunger estimate so nobody stays hungry. E.g. 10 pcs + {b} % = {n} pcs.",
+      bufferHelp0: "Order exactly the hunger estimate, nothing extra.",
+      modeTitle: "How to order",
+      modeShared: "Shared platter",
+      modeSharedHelp: "Everyone eats from the same sets. Usually the cheapest.",
+      modeOwn: "Everyone their own",
+      modeOwnHelp: "Each person gets their own sets and pays for them. No sharing.",
+      orderAll: "Whole order (what to put in Wolt)",
+      ownWho: "Whose sets",
       fees: "Delivery & other fees (€)",
       variety: "Variety: max 2 of the same item",
       restaurantsTitle: "Restaurants",
       restCount: "({a}/{b} selected)",
-      solve: "Find the best order 🍣",
+      solve: "Find the best order 🐟",
       solving: "Solving…",
       noPeople: "Add at least one eater.",
       nobodyEats: "{name} eats nothing: pick at least one filling and one style.",
@@ -136,7 +154,7 @@
     return {
       lang,
       people: [newPerson(1, lang), newPerson(2, lang)],
-      maxEta: 999, minRating: 0, buffer: 10, fees: 0, variety: true, disabled: {},
+      maxEta: 999, minRating: 0, buffer: 10, fees: 0, variety: true, mode: "shared", disabled: {},
     };
   }
   function newPerson(id, lang) {
@@ -445,6 +463,32 @@
     };
   }
 
+  // "Everyone their own": solve each person separately at the same restaurant
+  function solveOwn(r, people, opts) {
+    const per = [];
+    for (const p of people) {
+      const res = solveRestaurant(r, [p], { ...opts, fees: 0 });
+      if (!res) return null;
+      per.push({ p, res });
+    }
+    const agg = new Map();
+    per.forEach(({ res }) => res.order.forEach((o) => agg.set(o.it, (agg.get(o.it) || 0) + o.q)));
+    const order = [...agg].map(([it, q]) => ({ q, it })).sort((a, b) => b.q * b.it.price - a.q * a.it.price);
+    const food = per.reduce((a, x) => a + x.res.food, 0);
+    const total = Math.round((food + opts.fees) * 100) / 100;
+    const split = per.map(({ p, res }) => ({
+      p, own: res.order, pcs: res.totalPcs, need: res.need,
+      cost: Math.round((res.food + opts.fees / people.length) * 100) / 100,
+    }));
+    const diff = Math.round((total - split.reduce((a, s) => a + s.cost, 0)) * 100) / 100;
+    split[0].cost = Math.round((split[0].cost + diff) * 100) / 100;
+    return {
+      r, order, food, total, own: true, split, extra: 0,
+      totalPcs: split.reduce((a, s) => a + s.pcs, 0),
+      need: split.reduce((a, s) => a + s.need, 0),
+    };
+  }
+
   /* ---------- Rendering ---------- */
   function applyStaticTexts() {
     document.documentElement.lang = state.lang;
@@ -551,7 +595,8 @@
     $("#maxEta").value = String(state.maxEta);
     $("#minRating").value = String(state.minRating);
     $("#buffer").value = state.buffer;
-    $("#bufferVal").textContent = `+${state.buffer} %`;
+    renderBuffer();
+    document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === (state.mode || "shared"); });
     $("#fees").value = state.fees;
     $("#variety").checked = state.variety;
     const list = $("#restaurantList");
@@ -572,6 +617,12 @@
       list.appendChild(lab);
     });
     renderRestCount();
+  }
+  function renderBuffer() {
+    $("#bufferVal").textContent = `+${state.buffer} %`;
+    $("#bufferHelp").textContent = state.buffer
+      ? fmt(t("bufferHelp"), { b: state.buffer, n: Math.ceil(10 * (1 + state.buffer / 100)) })
+      : t("bufferHelp0");
   }
   function renderRestCount() {
     const a = restaurants.filter((r) => !state.disabled[r.id]).length;
@@ -616,7 +667,7 @@
       card.appendChild(head);
 
       const body = el("div", "res-body");
-      body.appendChild(el("h4", null, t("order")));
+      body.appendChild(el("h4", null, res.own ? t("orderAll") : t("order")));
       const tbl = el("table");
       res.order.forEach((o) => {
         const tr = el("tr");
@@ -633,13 +684,13 @@
       tbl.appendChild(sum);
       body.appendChild(tbl);
 
-      body.appendChild(el("h4", null, t("who")));
+      body.appendChild(el("h4", null, res.own ? t("ownWho") : t("who")));
       const who = el("table", "who");
       res.split.forEach((s) => {
         const tr = el("tr");
         const name = el("td");
         name.appendChild(el("span", null, `${s.p.name || "?"} · ${s.pcs} ${t("pcs")}`));
-        name.appendChild(el("small", null, describeGot(s.got)));
+        name.appendChild(el("small", null, s.own ? s.own.map((o) => `${o.q}× ${o.it.name}`).join(", ") : describeGot(s.got)));
         tr.append(name, el("td", "r", eur(s.cost)));
         who.appendChild(tr);
       });
@@ -665,8 +716,11 @@
     const lines = [`${res.r.name} (Wolt)`, res.r.url, ""];
     res.order.forEach((o) => lines.push(`${o.q} × ${o.it.name}  ${eur(o.q * o.it.price)}`));
     if (state.fees > 0) lines.push(`${t("feesLine")}  ${eur(state.fees)}`);
-    lines.push(`${t("total")}: ${eur(res.total)}`, "", t("who") + ":");
-    res.split.forEach((s) => lines.push(`- ${s.p.name}: ${s.pcs} ${t("pcs")}, ${eur(s.cost)}`));
+    lines.push(`${t("total")}: ${eur(res.total)}`, "", (res.own ? t("ownWho") : t("who")) + ":");
+    res.split.forEach((s) => {
+      lines.push(`- ${s.p.name}: ${s.pcs} ${t("pcs")}, ${eur(s.cost)}`);
+      if (s.own) s.own.forEach((o) => lines.push(`    ${o.q} × ${o.it.name}`));
+    });
     return lines.join("\n");
   }
 
@@ -717,7 +771,7 @@
         return;
       }
       const r = list[i++];
-      const res = solveRestaurant(r, state.people, opts);
+      const res = state.mode === "own" ? solveOwn(r, state.people, opts) : solveRestaurant(r, state.people, opts);
       if (res) results.push(res); else failed.push(r.name);
       setTimeout(next, 0);
     })();
@@ -744,11 +798,14 @@
   $("#minRating").addEventListener("change", (e) => { state.minRating = Number(e.target.value); save(); clearResults(); });
   $("#buffer").addEventListener("input", (e) => {
     state.buffer = Number(e.target.value);
-    $("#bufferVal").textContent = `+${state.buffer} %`;
+    renderBuffer();
     save(); clearResults();
   });
   $("#fees").addEventListener("input", (e) => { state.fees = Math.max(0, Number(e.target.value) || 0); save(); clearResults(); });
   $("#variety").addEventListener("change", (e) => { state.variety = e.target.checked; save(); clearResults(); });
+  document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", () => {
+    if (r.checked) { state.mode = r.value; save(); clearResults(); }
+  }));
   $("#solve").addEventListener("click", runSolve);
 
   applyStaticTexts();
